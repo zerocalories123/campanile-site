@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to check what Airtight does with your recordings</title>
+<meta name="description" content="Where a recording goes in Airtight, the network scan we run on every build, and how to check it yourself with App Privacy Report.">
+<meta name="referrer" content="no-referrer">
+<meta name="apple-itunes-app" content="app-id=6840245520">
+<link rel="canonical" href="https://campanilehq.com/airtight/proof/">
+<link rel="icon" href="../img/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../img/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../img/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:title" content="How to check what Airtight does with your recordings">
+<meta property="og:description" content="Where a recording goes, the network scan we run on every build, and how to check it yourself.">
+<meta property="og:url" content="https://campanilehq.com/airtight/proof/">
+<meta property="og:image" content="https://campanilehq.com/airtight/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <div class="narrow">
+    <a class="brand" href="../"><img src="../img/apple-touch-icon.png" alt="" width="28" height="28">Airtight</a>
+    <nav aria-label="Airtight"><a href="../privacy.html">Privacy policy</a><a href="../support.html">Support</a></nav>
+  </div>
+</header>
+<main id="main" class="page">
+<section class="narrow page">
+<p class="eyebrow">Airtight: Private Transcribe</p>
+<h1>How to check what Airtight does with your recordings</h1>
+<p class="meta">Updated December 12, 2026, for version 1.1 &middot; Airtight was called Closed Door before version 1.1.</p>
+<p>This page says where a recording goes in Airtight, and gives you two ways to check it without taking our word for it.</p>
+
+<h2 id="flow">1. What happens to a recording</h2>
+<div class="table-scroll">
+<table>
+  <thead><tr><th scope="col">Step</th><th scope="col">Where it happens</th></tr></thead>
+  <tbody>
+    <tr><td>Recording, or importing an audio file</td><td>The audio is saved in Airtight&rsquo;s storage on this device. iOS encrypts the app&rsquo;s files as long as this device has a passcode.</td></tr>
+    <tr><td>Transcription</td><td>The speech model in iOS, on this device.</td></tr>
+    <tr><td>Summaries, titles and Ask</td><td>The on-device model that comes with Apple Intelligence, on this device. Airtight doesn&rsquo;t use a cloud model.</td></tr>
+    <tr><td>Speaker labels</td><td>Speaker models that ship inside the app, on this device.</td></tr>
+    <tr><td>Search</td><td>An index kept on this device and rebuilt from your memos when needed.</td></tr>
+    <tr><td>Recording on Apple Watch</td><td>The Watch records, then sends the recording to Airtight on your iPhone, which transcribes it. The Watch keeps it until your iPhone confirms it has it, then removes it.</td></tr>
+  </tbody>
+</table>
+</div>
+<p>You don&rsquo;t need an account. We never receive your recordings or their text, so we can&rsquo;t keep them, train on them or hand them over to anyone who asks.</p>
+<p><strong>The only network use.</strong> iOS downloads the speech and summary models from Apple, and the App Store handles purchases. Apart from that, Airtight doesn&rsquo;t connect to any other server, and it doesn&rsquo;t upload your audio or text.</p>
+<p><strong>Copies you make.</strong> A copy leaves this device only by your choice:</p>
+<ul>
+  <li>When you share a memo or export it (Word, PDF), it goes to the app you pick.</li>
+  <li>Backup keeps a copy in a folder you choose. If that folder is in a cloud drive, the drive&rsquo;s provider holds that copy.</li>
+  <li>When you give a memo to an AI assistant, that service handles it under its own terms.</li>
+  <li>Feedback is an email you send from your own mail app. If you leave &ldquo;Include app details&rdquo; on, the screen shows the lines added to it before you send: the app version, the iOS version and device model, and the transcription language. It never carries titles, transcripts or file names.</li>
+  <li>With iCloud Backup on, Apple stores a copy as part of your device backup.</li>
+  <li>With Airtight on Apple Watch, the titles of your latest memos are shown on the Watch unless App Lock is on.</li>
+</ul>
+<p>If you&rsquo;ve turned on sharing with app developers in iOS Settings, Apple sends us anonymous crash and usage statistics. They never include your recordings, transcripts or summaries.</p>
+
+<h2 id="scan">2. The network scan</h2>
+<p>We run a script, <code>network-scan.sh</code>, on every build before we release it. It reads the app&rsquo;s compiled code. It does not run the app.</p>
+<ul>
+  <li>For each program in the app (the app, its Share extension, its widgets and the Apple Watch app) it lists the system functions the program can call. It fails if any of them can open a network connection or show a web page: URLSession, CFNetwork, sockets, Network framework connections, web views.</li>
+  <li>It reports WatchConnectivity, the system&rsquo;s link between an iPhone and its paired Apple Watch, which the app and the Watch app use to pass recordings and titles. The app opens no connection and names no host for it; in any other program the scan fails.</li>
+  <li>It lists every web address written in the app. It fails on any address that isn&rsquo;t one of the links the app shows (this site&rsquo;s privacy policy, Apple&rsquo;s standard terms of use, the HHS page on the Privacy page, the licences in Acknowledgements) or a name the Word file format requires inside every .docx. Tapping one of those links opens it in your browser; the app fetches none of them.</li>
+  <li>It checks the other files in the app (licence texts, notices, code signatures) for web hosts not on that list.</li>
+  <li>It checks the app&rsquo;s privacy manifests: they declare no tracking, no tracking domains and no collected data.</li>
+</ul>
+<p>Result on version 1.1 (11), the build submitted to the App Store, scanned on December 12, 2026 (MemoScribe is the app&rsquo;s name inside the bundle):</p>
+<pre>
+Scanning Airtight 1.1 (11).xcarchive/Products/Applications/MemoScribe.app
+      www.apple.com (listed) in _CodeSignature/CodeResources
+      danifold.net (listed) in fastcluster-LICENSE.txt
+      www.google.com (listed) in fastcluster-LICENSE.txt
+      github.com (listed) in SpeakerModels/provenance.json
+      creativecommons.org (listed) in SpeakerModels/NOTICE.txt
+      huggingface.co (listed) in SpeakerModels/NOTICE.txt
+      www.apple.com (listed) in PlugIns/RecordingWidgets.appex/_CodeSignature/CodeResources
+  ✓ PlugIns/RecordingWidgets.appex/RecordingWidgets: no networking APIs imported
+      www.apple.com (listed) in PlugIns/RecordingWidgets.appex/PrivacyInfo.xcprivacy
+      crl.apple.com (listed) in PlugIns/RecordingWidgets.appex/embedded.mobileprovision
+      ocsp.apple.com (listed) in PlugIns/RecordingWidgets.appex/embedded.mobileprovision
+      www.apple.com (listed) in PlugIns/RecordingWidgets.appex/embedded.mobileprovision
+      www.apple.com (listed) in PlugIns/ShareExtension.appex/_CodeSignature/CodeResources
+  ✓ PlugIns/ShareExtension.appex/ShareExtension: no networking APIs imported
+      www.apple.com (listed) in PlugIns/ShareExtension.appex/PrivacyInfo.xcprivacy
+      crl.apple.com (listed) in PlugIns/ShareExtension.appex/embedded.mobileprovision
+      ocsp.apple.com (listed) in PlugIns/ShareExtension.appex/embedded.mobileprovision
+      www.apple.com (listed) in PlugIns/ShareExtension.appex/embedded.mobileprovision
+      www.apache.org (listed) in FluidAudio-LICENSE.txt
+  ✓ MemoScribe: no networking APIs imported
+      uses WatchConnectivity (the system's link between the phone and Watch apps; PrivacyFacts.watch)
+      http://schemas.openxmlformats.org/officeDocument/2006/relationships (listed link)
+      http://schemas.openxmlformats.org/officeDocument/2006/relationships/footer (listed link)
+      http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument (listed link)
+      http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles (listed link)
+      http://schemas.openxmlformats.org/package/2006/content-types (listed link)
+      http://schemas.openxmlformats.org/package/2006/relationships (listed link)
+      http://schemas.openxmlformats.org/wordprocessingml/2006/main (listed link)
+      https://campanilehq.com/memoscribe/privacy.html (listed link)
+      https://creativecommons.org/licenses/by/4.0/ (listed link)
+      https://github.com/BUTSpeechFIT/VBx (listed link)
+      https://github.com/FluidInference/FluidAudio (listed link)
+      https://github.com/fastcluster/fastcluster (listed link)
+      https://huggingface.co/FluidInference/speaker-diarization-coreml (listed link)
+      https://huggingface.co/pyannote/speaker-diarization-community-1 (listed link)
+      https://www.apple.com/legal/internet-services/itunes/dev/stdeula/ (listed link)
+      https://www.hhs.gov/hipaa/for-professionals/faq/is-software-vendor-business-associate/index.html (listed link)
+      www.apple.com (listed) in PrivacyInfo.xcprivacy
+      www.apple.com (listed) in Watch/MemoScribeWatch.app/_CodeSignature/CodeResources
+  ✓ Watch/MemoScribeWatch.app/MemoScribeWatch: no networking APIs imported
+      uses WatchConnectivity (the system's link between the phone and Watch apps; PrivacyFacts.watch)
+      www.apple.com (listed) in Watch/MemoScribeWatch.app/PrivacyInfo.xcprivacy
+      crl.apple.com (listed) in Watch/MemoScribeWatch.app/embedded.mobileprovision
+      ocsp.apple.com (listed) in Watch/MemoScribeWatch.app/embedded.mobileprovision
+      www.apple.com (listed) in Watch/MemoScribeWatch.app/embedded.mobileprovision
+      crl.apple.com (listed) in embedded.mobileprovision
+      ocsp.apple.com (listed) in embedded.mobileprovision
+      www.apple.com (listed) in embedded.mobileprovision
+PASS: 4 binaries; no networking APIs, and no URLs beyond the listed links.
+
+Privacy manifests: sources
+  ✓ MemoScribe.app: FileTimestamp (C617.1 3B52.1), e.g. MemoScribe/Record/RecordCapture.swift:63
+  ✓ MemoScribe.app: DiskSpace (E174.1 85F4.1), e.g. MemoScribe/Recording/DiskBudget.swift:50
+  ✓ MemoScribe.app: UserDefaults (CA92.1), e.g. MemoScribe/Reader/ReaderView.swift:164
+  ✓ ShareExtension.appex: FileTimestamp (C617.1 3B52.1), e.g. Shared/Inbox.swift:77
+Privacy manifests: Airtight 1.1 (11).xcarchive/Products/Applications/MemoScribe.app
+  ✓ MemoScribe.app: manifest present and current; imported required-reason APIs: FileTimestamp DiskSpace UserDefaults
+  ✓ RecordingWidgets.appex: manifest present and current; imported required-reason APIs: none
+  ✓ ShareExtension.appex: manifest present and current; imported required-reason APIs: FileTimestamp
+  ✓ MemoScribeWatch.app: manifest present and current; imported required-reason APIs: none
+PASS: privacy manifests declare every required-reason API found, no tracking, no collected data.
+</pre>
+<p>The scan reads Airtight&rsquo;s own code. The model downloads and App Store purchases are made by iOS, not by the app, so they are not in it.</p>
+
+<h2 id="report">3. Check it on your own device: App Privacy Report</h2>
+<p>iOS can record which internet domains each app contacts. You can turn this on, use Airtight, and look.</p>
+<ol>
+  <li>Open Settings &rarr; Privacy &amp; Security. Scroll to the bottom and tap App Privacy Report.</li>
+  <li>Tap Turn On App Privacy Report. iOS starts recording from this moment and keeps the last seven days.</li>
+  <li>Use Airtight as you normally would for a few days: record, import a file, read transcripts, make summaries, ask a question, back up to a folder.</li>
+  <li>Go back to Settings &rarr; Privacy &amp; Security &rarr; App Privacy Report.</li>
+  <li>Under App Network Activity, look for Airtight, and tap it to see each domain it contacted. Under Data &amp; Sensor Access, iOS lists the apps that used the microphone, and when.</li>
+</ol>
+<!-- USER: device check 11. Replace this box with the App Privacy Report screenshot(s) and one line on what they show, once the check is done on a phone. Remove the box before publishing if the check isn't done. -->
+<div class="placeholder" role="note">
+  <strong>[USER: placeholder, not for publishing]</strong> The App Privacy Report screenshot for Airtight goes here, with one line on what it shows, after a few days of normal use on a phone (device check 11).
+</div>
+<p>If you see a domain under Airtight that isn&rsquo;t Apple&rsquo;s, please write to <a href="mailto:support@campanilehq.com">support@campanilehq.com</a> with the domain and what you were doing in the app.</p>
+
+<h2 id="limits">What these checks don&rsquo;t cover</h2>
+<p>Neither check covers copies you send elsewhere: shares, exports, a backup folder in a cloud drive, or iCloud Backup. The scan doesn&rsquo;t cover iOS itself. Airtight has not had an independent security assessment.</p>
+<p>Airtight is published by Campanile Ventures LLC. <a href="../privacy.html">Privacy policy</a>.</p>
+</section>
+</main>
+<footer class="site">
+  <div class="narrow">
+    <nav aria-label="Footer"><a href="../">Airtight</a><a href="../privacy.html">Privacy policy</a><a href="../support.html">Support</a><a href="../press/">Press kit</a></nav>
+    <p>&copy; 2026 Campanile Ventures LLC, New York, NY.</p>
+  </div>
+</footer>
+</body>
+</html>
