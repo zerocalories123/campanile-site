@@ -32,25 +32,27 @@
 <p class="eyebrow">Airtight: Private Transcribe</p>
 <h1>How to check what Airtight does with your recordings</h1>
 <p class="meta">Updated December 12, 2026, for version 1.1 &middot; Airtight was called Closed Door before version 1.1.</p>
-<p>This page says where a recording goes in Airtight, and gives you two ways to check it without taking our word for it.</p>
+<p>This page says where a recording goes in Airtight, and gives two ways to check that yourself.</p>
 
 <h2 id="flow">1. What happens to a recording</h2>
 <div class="table-scroll">
 <table>
   <thead><tr><th scope="col">Step</th><th scope="col">Where it happens</th></tr></thead>
   <tbody>
-    <tr><td>Recording, or importing an audio file</td><td>The audio is saved in Airtight&rsquo;s storage on this device. iOS encrypts the app&rsquo;s files as long as this device has a passcode.</td></tr>
-    <tr><td>Transcription</td><td>The speech model in iOS, on this device.</td></tr>
-    <tr><td>Summaries, titles and Ask</td><td>The on-device model that comes with Apple Intelligence, on this device. Airtight doesn&rsquo;t use a cloud model.</td></tr>
-    <tr><td>Speaker labels</td><td>Speaker models that ship inside the app, on this device.</td></tr>
-    <tr><td>Search</td><td>An index kept on this device and rebuilt from your memos when needed.</td></tr>
+    <tr><td>Recording, or importing an audio file</td><td>The audio is saved in Airtight&rsquo;s storage on your device. iOS encrypts the app&rsquo;s files as long as the device has a passcode.</td></tr>
+    <tr><td>Transcription</td><td>The speech model in iOS, on your device.</td></tr>
+    <tr><td>Summaries, titles and Ask</td><td>The on-device model that comes with Apple Intelligence. Airtight doesn&rsquo;t use a cloud model.</td></tr>
+    <tr><td>Speaker labels</td><td>Speaker models that ship inside the app.</td></tr>
+    <tr><td>Search</td><td>An index kept on your device, rebuilt from your memos when needed.</td></tr>
     <tr><td>Recording on Apple Watch</td><td>The Watch records, then sends the recording to Airtight on your iPhone, which transcribes it. The Watch keeps it until your iPhone confirms it has it, then removes it.</td></tr>
   </tbody>
 </table>
 </div>
 <p>You don&rsquo;t need an account. We never receive your recordings or their text, so we can&rsquo;t keep them, train on them or hand them over to anyone who asks.</p>
-<p><strong>The only network use.</strong> iOS downloads the speech and summary models from Apple, and the App Store handles purchases. Apart from that, Airtight doesn&rsquo;t connect to any other server, and it doesn&rsquo;t upload your audio or text.</p>
-<p><strong>Copies you make.</strong> A copy leaves this device only by your choice:</p>
+<h3>Network use</h3>
+<p>iOS downloads the speech and summary models from Apple, and the App Store handles purchases. Apart from that, Airtight doesn&rsquo;t connect to any other server, and it doesn&rsquo;t upload your audio or text.</p>
+<h3>Copies you make</h3>
+<p>A copy leaves your device only by your choice.</p>
 <ul>
   <li>When you share a memo or export it (Word, PDF), it goes to the app you pick.</li>
   <li>Backup keeps a copy in a folder you choose. If that folder is in a cloud drive, the drive&rsquo;s provider holds that copy.</li>
@@ -137,8 +139,8 @@ PASS: privacy manifests declare every required-reason API found, no tracking, no
 </pre>
 <p>The scan reads Airtight&rsquo;s own code. The model downloads and App Store purchases are made by iOS, not by the app, so they are not in it.</p>
 
-<h2 id="report">3. Check it on your own device: App Privacy Report</h2>
-<p>iOS can record which internet domains each app contacts. You can turn this on, use Airtight, and look.</p>
+<h2 id="report">3. App Privacy Report, on your own device</h2>
+<p>iOS can record which internet domains each app contacts. Turn it on, use Airtight, then look.</p>
 <ol>
   <li>Open Settings &rarr; Privacy &amp; Security. Scroll to the bottom and tap App Privacy Report.</li>
   <li>Tap Turn On App Privacy Report. iOS starts recording from this moment and keeps the last seven days.</li>
